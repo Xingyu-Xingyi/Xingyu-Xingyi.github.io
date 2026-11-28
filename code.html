@@ -71,6 +71,7 @@
     <a href="#" data-t="stairs">上台阶 · 滚三个变量</a>
     <a href="#" data-t="leak">内存泄漏监视器</a>
     <a href="#" data-t="imapid">163 的 IMAP 要先报 ID</a>
+    <a href="#" data-t="vm">最小栈式虚拟机</a>
     <a href="./notes.html">讲解和交互的图 →</a>
     <div class="back"><a href="./">← 回主页</a></div>
   </aside>
@@ -98,6 +99,40 @@
     }
     return false;
 }</code></pre>
+    </section>
+
+    <section class="item" id="vm">
+      <h3>最小栈式虚拟机 · 解释循环那一圈</h3>
+      <p class="note">自己定一套指令，几十行就能跑起来。跳转、条件跳、call/ret 全在这一圈里，看懂这圈就看懂了解释器在干什么。</p>
+<pre><code class="language-python">def run(prog):
+    stack, slots, rets, out = [], {}, [], []
+    pc = 0
+    while pc &lt; len(prog):
+        op, arg = prog[pc]
+        pc += 1
+        if op == "push":
+            stack.append(arg)
+        elif op == "add":
+            b, a = stack.pop(), stack.pop(); stack.append(a + b)
+        elif op == "lt":
+            b, a = stack.pop(), stack.pop(); stack.append(int(a &lt; b))
+        elif op == "load":
+            stack.append(slots.get(arg, 0))
+        elif op == "store":
+            slots[arg] = stack.pop()
+        elif op == "jmp":
+            pc = arg
+        elif op == "jz":
+            if stack.pop() == 0: pc = arg
+        elif op == "call":
+            rets.append(pc); pc = arg
+        elif op == "ret":
+            pc = rets.pop()
+        elif op == "print":
+            out.append(stack[-1])
+        elif op == "halt":
+            return out
+    return out</code></pre>
     </section>
 
     <section class="item" id="zfunc">
