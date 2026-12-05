@@ -12,6 +12,7 @@ PAGES = {
     "works.html": ("做过的", "按时间倒着来", "./works.html"),
     "code.html": ("代码片段", "左边挑一条，右边看", "./code.html"),
     "notes.html": ("笔记", "讲到哪写到哪", "./notes.html"),
+    "browse.html": ("逛 GitHub", "每周一个题目", "./browse.html"),
     "diary.html": ("日记", "写干了什么，也写心里那层", "./diary.html"),
 }
 
@@ -19,6 +20,7 @@ NAV = [
     ("做过的", "./works.html"),
     ("代码片段", "./code.html"),
     ("笔记", "./notes.html"),
+    ("逛 GitHub", "./browse.html"),
     ("日记", "./diary.html"),
 ]
 

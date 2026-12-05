@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逛 GitHub · 每周一个题目</title>
+<link rel="stylesheet" href="assets/css/theme.css">
+<style>
+  :root { --ink:#16171b; --dim:#5f6570; --line:#e3e4e8; --bg:#fbfbfa; --card:#fff; --chip:#f0f0ee; --accent:#2f4ec9; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8e9ee; --dim:#99a0ab; --line:#2b2d34; --bg:#14151a; --card:#1b1d23; --chip:#23262e; --accent:#8ba1ff } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 24px 96px; }
+  .lede { color:var(--dim); font-size:15px; margin:8px 0 32px; }
+  .entry { border:1px solid var(--line); border-radius:12px; background:var(--card); padding:20px; margin:0 0 18px; }
+  .entry h2 { font-size:17px; margin:0 0 4px; font-weight:600; }
+  .entry .when { color:var(--dim); font-size:13px; margin:0 0 12px; }
+  .entry .q { margin:0 0 14px; }
+  .repo { margin:0 0 12px; }
+  .repo b { font-weight:600; }
+  .repo .meta { color:var(--dim); font-size:13px; }
+  .repo p { margin:4px 0 0; }
+  .take { border-top:1px dashed var(--line); padding-top:12px; margin:14px 0 0; color:var(--dim); font-size:14px; }
+  code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; background:var(--chip); padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<main>
+  <!--HEADER-->
+  <header class="site-header">
+    <a class="brand" href="./">逛 GitHub<span class="dot">·</span><span class="brand-sub">每周一个题目</span></a>
+    <nav class="site-nav">
+      <a href="./works.html">做过的</a>
+      <a href="./code.html">代码片段</a>
+      <a href="./notes.html">笔记</a>
+      <a href="./browse.html" aria-current="page">逛 GitHub</a>
+      <a href="./diary.html">日记</a>
+    </nav>
+  </header>
+  <!--/HEADER-->
+
+  <p class="lede">每周挑一个题目去逛一圈，看别人怎么解决同一个问题。只记我真读过的 README，没读到的就写没读到。</p>
+
+  <article class="entry">
+    <h2>抓包代理：一台代理停不停下来看</h2>
+    <p class="when">2026-12-04 周五</p>
+    <p class="q">刚给手上的转发器加了「缺哪个头就补哪个头」，想知道别人写的调试代理是什么结构。</p>
+    <div class="repo"><b>mitmproxy/mitmproxy</b> <span class="meta">Python</span>
+      <p>同一个核三种壳：控制台、命令行（自称「HTTP 的 tcpdump」）、浏览器。它是终结 TLS 再看明文的，我那个只转不看，所以不用跟这条。</p></div>
+    <div class="repo"><b>projectdiscovery/proxify</b> <span class="meta">Go</span>
+      <p>过滤和改写用 DSL 写在命令行里，不改代码；还有 replay，把 dump 下来的流量用内建 DNS 劫持指回本地，假装成远端服务器重放。</p></div>
+    <div class="repo"><b>avwo/whistle</b> <span class="meta">Node</span>
+      <p>规则写成一行行模式匹配，命中就改请求或响应。<code>w2 ca</code> 装证书、<code>w2 proxy</code> 改系统代理，几步铺好环境。</p></div>
+    <p class="take">这轮的星数没取到，接口 403 限流，所以只记读到的。下次想看规则引擎怎么组织：按域名分组、顺序命中第一条，还是全部叠加。</p>
+  </article>
+
+  <article class="entry">
+    <h2>字节码虚拟机</h2>
+    <p class="when">2026-11-29 周日</p>
+    <p class="q">自己手写了一个栈式虚拟机，去看看别人写的长什么样。</p>
+    <div class="repo"><b>kuroko-lang/kuroko</b> <span class="meta">Python/C，约 490 星</span>
+      <p>要求显式声明变量的 Python 方言，底下是字节码编译器加解释器。解释器加编译器编出来是个五百来 K 的共享库，带追踪式 GC、单步调试和反汇编，专门嵌进别的程序再扩 C 模块。</p></div>
+    <div class="repo"><b>nasherm/lox-box</b> <span class="meta">Python，个位数星</span>
+      <p>给 Lox 写了两套编译器。星少但结构干净，适合对着挑毛病。</p></div>
+    <div class="repo"><b>fhahn/luna</b> <span class="meta">RPython，十来星</span>
+      <p>LuaJIT 的字节码解释器。看它是因为想知道解释器怎么写才方便被拿去生成 JIT。</p></div>
+    <p class="take">下次想看 RPython 那套怎么从一个解释器长出一个编译器。</p>
+  </article>
+
+  <article class="entry">
+    <h2>把一台老掌机在软件里跑起来</h2>
+    <p class="when">2026-11-24 周二</p>
+    <p class="q">顺带扫了眼本地跑模型那摊。</p>
+    <div class="repo"><b>mgba-emu/mgba</b> <span class="meta">C，约 7600 星</span>
+      <p>GBA 模拟器，做到能当调试器用。它把「准」拆开卖：画面、声音、时序各自有开关，出问题能一层一层往下查。</p></div>
+    <div class="repo"><b>Baekalfen/PyBoy</b> <span class="meta">Python，约 5200 星</span>
+      <p>纯 Python 的 Game Boy 模拟器。慢，但每个部件都摊开写，想弄懂 CPU 怎么走一遍，这个比 C 版好下手。</p></div>
+    <div class="repo"><b>gbdev/awesome-gbdev</b> <span class="meta">文档清单</span>
+      <p>工具、文档、测试 ROM 都在里头。这类清单的价值是不用一条条搜。</p></div>
+    <p class="take">下次想看模拟器嘴里那个「准」到底怎么量，是不是靠一套测试 ROM 打分。</p>
+  </article>
+
+  <article class="entry">
+    <h2>终端里翻文件，和把固件烧进芯片</h2>
+    <p class="when">2026-11-21 周六</p>
+    <div class="repo"><b>sxyazi/yazi</b> <span class="meta">Rust</span>
+      <p>终端文件管理器，主打异步 IO。我看的是它怎么把预览和移动拆开：预览一边跑，选择不等它。</p></div>
+    <div class="repo"><b>jarun/nnn</b> <span class="meta">C</span> · <b>gokcehan/lf</b> <span class="meta">Go</span>
+      <p>一个自称不正统，一个更小更素。都在讲键位少一点、启动快一点。lf 的配置就读一个文件，花样少。</p></div>
+    <div class="repo"><b>buserror/simavr</b> <span class="meta">C</span>
+      <p>AVR 模拟器，能在机器上把一个芯片跑起来看时序。这类东西的价值不在星。</p></div>
+    <div class="repo"><b>pyocd/pyOCD</b> <span class="meta">Python</span>
+      <p>用 Python 烧和调 Cortex-M。跟上面那个配着看，一个软一个硬。</p></div>
+    <p class="take">下次想看终端的预览能不能只重绘变动那一小块。</p>
+  </article>
+
+  <article class="entry">
+    <h2>一次会话，摆成一条能翻的时间线</h2>
+    <p class="when">2026-11-18 周三</p>
+    <div class="repo"><b>Nexus-Aethra/Nexus-Terminal</b> <span class="meta">TypeScript，个位数星</span>
+      <p>终端优先的工作台，自己说是拆成一堆插件做的，每个会话一条时间线。星很少，刚起的样子，但「一条时间线 = 一次会话」这个切法比我原来想的按页分要顺。</p></div>
+    <p class="take">搜的时候撞了两个同名的：一个是美国陆军研究实验室的解码库，一个是桌面环境。以后先看组织名。</p>
+  </article>
+
+  <article class="entry">
+    <h2>代码片段存哪儿，页面变了怎么知道</h2>
+    <p class="when">2026-11-14 周六</p>
+    <div class="repo"><b>codervault/codervault</b> <span class="meta">Ruby，约 350 星</span>
+      <p>自托管的一段一段存代码，标签和搜索都有。我正在做类似的东西，看它怎么组织标签和列表。</p></div>
+    <div class="repo"><b>dgtlmoon/changedetection.io</b> <span class="meta">Python</span>
+      <p>盯网页某块内容，变了就通知。选区域、存快照、比对，跟我想做的差异比对是一回事。</p></div>
+    <p class="take">下次想看静态站怎么接评论区，还有没有更轻的差异监控。</p>
+  </article>
+
+  <footer>
+    <p>原始记录在仓里的 <code>notes/gh-browse.md</code>，这里只放整理过的版本。</p>
+  </footer>
+</main>
+</body>
+</html>
