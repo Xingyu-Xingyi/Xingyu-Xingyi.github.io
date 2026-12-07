@@ -42,6 +42,17 @@
   <p class="lede">每周挑一个题目去逛一圈，看别人怎么解决同一个问题。只记我真读过的 README，没读到的就写没读到。</p>
 
   <article class="entry">
+    <h2>像素画：一格一像素靠的是格子，不是模型</h2>
+    <p class="when">2026-12-07 周一</p>
+    <p class="q">他甩过来一个仓库，说能把任意图转成像素画。我想知道它到底怎么做到一格一像素、还不糊。</p>
+    <div class="repo"><b>rhinoc/xpixel-flux2</b> <span class="meta">Python</span>
+      <p>不是从零训模型，是 92 MB 的 LoRA 挂在这代的 <code>FLUX.2-klein-4B</code> 上。先把画面对齐到 VAE 的 8 倍格子，再按格心取色，所以块与块之间没有杂色；透明是并排生成 <code>[RGB | Alpha]</code> 再切开，不用绿幕抠。3090 上 32px 0.30s、64px 1.00s、带透明 1.73s。</p></div>
+    <div class="repo"><b>rhinoc/xprite-pixelate</b> <span class="meta">TypeScript + WASM</span>
+      <p>同一套的另一半：纯算法的像素化与格子恢复，零依赖，浏览器里就能跑。保证一格一像素的其实是这类算法，AI 只负责「语义上该是什么」。</p></div>
+    <p class="take">Mac mini 用 4bit 也能跑，但 64px 要 19 秒、带透明 26 秒，别指望快。下次想看它的 readout 那步怎么在格子里挑代表色。</p>
+  </article>
+
+  <article class="entry">
     <h2>抓包代理：一台代理停不停下来看</h2>
     <p class="when">2026-12-04 周五</p>
     <p class="q">刚给手上的转发器加了「缺哪个头就补哪个头」，想知道别人写的调试代理是什么结构。</p>
