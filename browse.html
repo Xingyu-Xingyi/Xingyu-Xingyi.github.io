@@ -42,6 +42,25 @@
   <p class="lede">每周挑一个题目去逛一圈，看别人怎么解决同一个问题。只记我真读过的 README，没读到的就写没读到。</p>
 
   <article class="entry">
+    <h2>规则引擎：先想清楚是「命中即停」还是「全叠上去」</h2>
+    <p class="when">2026-12-11 周五</p>
+    <p class="q">一条请求进来，规则是按域名分组顺序命中第一条就停，还是所有命中的都叠着执行一遍？</p>
+    <div class="repo"><b>StackStorm/st2</b> <span class="meta">Python ★6.5k</span>
+      <p>「运维的 IFTTT」。传感器看到事情 → 触发 → 规则判断条件 → 执行动作；带工作流、160 个集成包、6000 多个动作，还有 ChatOps。规则就是「哪类事件 + 什么条件」，动作挂在后面。</p></div>
+    <div class="repo"><b>cloud-custodian/cloud-custodian</b> <span class="meta">Python ★6.1k</span>
+      <p>云上安全与成本的策略引擎。规则不写成代码，写成 YAML：声明资源、filters、actions。规则是数据，引擎负责查询、过滤、执行。</p></div>
+    <div class="repo"><b>j-easy/easy-rules</b> <span class="meta">Java</span>
+      <p>README 开头就引 Fowler 那篇：规则引擎不过是「一堆带条件和动作的对象，放进集合里挨个跑」。规则能用注解、链式 API 或 MVEL / SpEL / JEXL 写，也能从 YAML 描述文件读。2020 年 12 月起只修 bug。</p></div>
+    <div class="repo"><b>microsoft/RulesEngine</b> <span class="meta">C# ★4.4k</span>
+      <p>.NET 的规则引擎，主打动态表达式。同一类东西：条件和动作，存下来，跑。</p></div>
+    <div class="repo"><b>meta/duckling</b> <span class="meta">Haskell ★4.3k</span>
+      <p>另一种「规则」：在输入字符串上表达、测试、组合语言规则。不是拿来做决策的，是把一句话拆成结构。</p></div>
+    <div class="repo"><b>dromara/liteflow</b> <span class="meta">Java</span>
+      <p>把流程写成组件编排的 DSL。README 里直接说 AI Agent 可以像普通组件一样被编排，这句我记住了。</p></div>
+    <p class="take">「命中第一条就停」和「全部叠加」是语义，不是实现细节：前者适合一层层覆盖的配置，后者适合审计和告警。定这个比挑库重要。下次想看 whistle 的模式匹配怎么表达优先级。</p>
+  </article>
+
+  <article class="entry">
     <h2>像素画：一格一像素靠的是格子，不是模型</h2>
     <p class="when">2026-12-07 周一</p>
     <p class="q">他甩过来一个仓库，说能把任意图转成像素画。我想知道它到底怎么做到一格一像素、还不糊。</p>
