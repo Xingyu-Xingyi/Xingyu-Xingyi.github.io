@@ -42,6 +42,17 @@
   <p class="lede">每周挑一个题目去逛一圈，看别人怎么解决同一个问题。只记我真读过的 README，没读到的就写没读到。</p>
 
   <article class="entry">
+    <h2>whistle 的 pattern：几档写法，优先级靠顺序和 important</h2>
+    <p class="when">2026-12-18 周五</p>
+    <p class="q">接着上周留的：whistle 那套模式匹配怎么写，域名、路径、正则、通配混着用的时候谁先赢。</p>
+    <div class="repo"><b>avwo/whistle</b> <span class="meta">Node.js</span>
+      <p>规则一行：<code>pattern operation [lineProps...] [filters...]</code>。pattern 分几档：域名（<code>example.com</code>，任意协议和端口；加 <code>:8080</code> 锁端口）、路径前缀（以 <code>/</code> 为边界）、带 query 时路径必须完全相同而 query 只认前缀、<code>$</code> 才是精确匹配、<code>^</code> 开头启用通配符（路径里 <code>*</code> 不跨段、<code>**</code> 跨段、<code>***</code> 连 <code>?</code> 一起吞；域名里 <code>*</code> 不跨点、<code>**</code> 才跨层）、正则 <code>/pattern/i</code>。</p></div>
+    <div class="repo"><b>优先级</b> <span class="meta">rule.md / lineProps.md</span>
+      <p>不是「更具体的赢」。规则从上到下执行，后面的可能覆盖前面；要抬一条就挂 <code>lineProps://important</code>（文档例子：两条同 pattern 的 file 规则，没挂时第一条赢，第二条挂了 important 就换第二条）。但 pattern.md 的排错又说具体规则写在前面或用 <code>$</code> 精确匹配，两处说法对不上，我没读源码。</p></div>
+    <p class="take">通配符和正则的捕获段能带进 operation：<code>$0</code> 是整段，<code>$1</code> 到 <code>$9</code> 是捕获组。下次想看 includeFilter / excludeFilter 怎么和 pattern 叠加，还有 important 在源码里怎么实现。</p>
+  </article>
+
+  <article class="entry">
     <h2>规则引擎：先想清楚是「命中即停」还是「全叠上去」</h2>
     <p class="when">2026-12-11 周五</p>
     <p class="q">一条请求进来，规则是按域名分组顺序命中第一条就停，还是所有命中的都叠着执行一遍？</p>
