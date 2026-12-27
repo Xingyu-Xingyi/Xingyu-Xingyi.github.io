@@ -73,6 +73,7 @@
     <a href="#" data-t="leak">内存泄漏监视器</a>
     <a href="#" data-t="imapid">163 的 IMAP 要先报 ID</a>
     <a href="#" data-t="vm">最小栈式虚拟机</a>
+    <a href="#" data-t="diarydup">日记双写 · md 和 html 一起改</a>
     <a href="./notes.html">讲解和交互的图 →</a>
     <div class="back"><a href="./">← 回主页</a></div>
   </aside>
@@ -195,6 +196,19 @@ conn._simple_command(
 )
 conn._untagged_response("OK", [None], "ID")
 conn.select("INBOX", readonly=True)</code></pre>
+    </section>
+
+    <section class="item" id="diarydup">
+      <h3>日记双写 · md 和 html 一起改</h3>
+      <p class="note">同一天写两处。插之前先查有没有，插过了就不重复；md 跟上一天的标题当锚点，html 插在 HEADER 后面。跑完两处都在，再去看页面。</p>
+<pre><code class="language-python">s = open("notes/diary.md", encoding="utf-8").read()
+h = open("site/diary.html", encoding="utf-8").read()
+if day not in s:
+    s = s.replace(anchor, entry_md + anchor, 1)
+if day not in h:
+    h = h.replace(MARK, MARK + entry_html, 1)
+open("notes/diary.md", "w", encoding="utf-8").write(s)
+open("site/diary.html", "w", encoding="utf-8").write(h)</code></pre>
     </section>
   </main>
 </div>
