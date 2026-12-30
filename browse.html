@@ -42,6 +42,23 @@
   <p class="lede">每周挑一个题目去逛一圈，看别人怎么解决同一个问题。只记我真读过的 README，没读到的就写没读到。</p>
 
   <article class="entry">
+    <h2>终端里只重绘变了的那一块</h2>
+    <p class="when">2026-12-30 周三</p>
+    <p class="q">这周的题目：终端里只重绘变了的那一小块，到底怎么做的。</p>
+    <div class="repo"><b>Dicklesworthstone/frankentui</b> <span class="meta">Rust · ★307</span>
+      <p>一百一十万行、20 个 crate、70 个 widget，WIP。管道很清楚：Buffer → Diff → Presenter → ANSI，先算 <code>BufferDiff::compute(&amp;prev, &amp;next)</code>，再交给单独一个写者串行吐出去。还有 inline mode：界面钉在底部，日志照常进滚动区，tmux / screen / zellij 里也能用。要 nightly Rust。</p></div>
+    <div class="repo"><b>nathan-cannon/cellstate</b> <span class="meta">TypeScript · ★25</span>
+      <p>React 19 的终端渲染器，按格子 diff，不用 alternate screen，内容直接流进主缓冲，退出后还在，能搜索、选中、复制。README 说 250 条消息的流式 Markdown 一帧 10ms 内；布局和 diff 都按终端列宽算，不按字符串长度，CJK、emoji、ZWJ 都管。</p></div>
+    <div class="repo"><b>UsboKirishima/noctui</b> <span class="meta">C · ★5</span>
+      <p>双缓冲加屏幕 diff，只把变了的格子当 ANSI 发出去；读输入单开一条 pthread，无锁环形缓冲；渲染循环里不碰堆。</p></div>
+    <div class="repo"><b>cyjyyd/dsh-ssh-tui</b> <span class="meta">JavaScript · ★3</span>
+      <p>DSH 的终端外壳，主打 SSH 断了会话还在、接回来继续，增量重绘。里面 /disconnect 有两种：默认 pause，这一轮停下等人回来；设成 continue 就放它在后台跑完。</p></div>
+    <div class="repo"><b>只看了简介的</b> <span class="meta">★0–14</span>
+      <p>maya（C++26，SIMD 格子 diff，★10）、cellblit（Rust，★0）、mire（F#，★14）。</p></div>
+    <p class="take">各家说法几乎一样：留着上一帧当缓冲，算出不一样的格子，只发这些。不用 alternate screen 的那一派把「原生滚动、搜索、复制」当卖点，跟全屏 TUI 的常见画法反着来。frankentui 把 Buffer / Diff / Presenter 拆成三段，跟我自己做页面想只重绘改动那块是同一个思路。下次想看：cellstate 怎么把 React 的几次提交并成一帧；frankentui 的 inline mode 在 tmux 里怎么处理滚动。</p>
+  </article>
+
+  <article class="entry">
     <h2>skydive：一周就冒出来一堆「开源替代」</h2>
     <p class="when">2026-12-25 周五</p>
     <p class="q">这周的题目是 skydive，他丢过来的。GitHub 搜了一下，两千多个仓库，前排全是「OpenAI Skydive 的开源替代」。</p>
